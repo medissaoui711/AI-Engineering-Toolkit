@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "AI-Engineering-Toolkit",
+  "platforms": [
+    "claude-code",
+    "codex"
+  ],
+  "pinPolicy": "immutable-commit-sha",
+  "components": [
+    {
+      "id": "find-skills",
+      "repository": "https://github.com/vercel-labs/skills.git",
+      "submodule": "vendor/vercel-skills",
+      "commit": "fc1cc73bceaeba2ffa1d1d8f8a0096663f504c6b",
+      "integration": "CLI discovery/install; not a single standalone skill"
+    },
+    {
+      "id": "superpowers",
+      "repository": "https://github.com/obra/superpowers.git",
+      "submodule": "vendor/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "integration": "Upstream plugin/skills; platform-specific setup to be verified in M2/M3"
+    },
+    {
+      "id": "claude-mem",
+      "repository": "https://github.com/thedotmack/claude-mem.git",
+      "submodule": "vendor/claude-mem",
+      "commit": "8b956e036d86bb39b2febfb4bfe8d7381f10376b",
+      "integration": "Plugin, hooks and local memory services; optional runtime configuration"
+    },
+    {
+      "id": "frontend-design",
+      "repository": "https://github.com/anthropics/skills.git",
+      "submodule": "vendor/anthropic-skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "upstreamPath": "skills/frontend-design",
+      "activationScope": "frontend-design only; no other Anthropic skills"
+    },
+    {
+      "id": "impeccable",
+      "repository": "https://github.com/pbakaus/impeccable.git",
+      "submodule": "vendor/impeccable",
+      "commit": "8aa5941beca2299b05adc1603af49809c0eed898",
+      "integration": "Upstream skills/CLI/hooks; platform-specific setup to be verified"
+    }
+  ]
+}

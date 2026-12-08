@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "platforms": {
+    "claude-code": {
+      "target": true,
+      "verification": "pending",
+      "notes": "Use upstream-supported Claude Code installation paths; plugin and hook activation requires later runtime tests."
+    },
+    "codex": {
+      "target": true,
+      "verification": "pending",
+      "notes": "Use Agent Skills and supported Codex plugin mechanisms where available; do not assume Claude Code hooks or plugins are portable."
+    }
+  },
+  "components": {
+    "find-skills": {
+      "claudeCode": "CLI/tooling; verify command and install behavior",
+      "codex": "CLI/tooling; verify command and install behavior"
+    },
+    "superpowers": {
+      "claudeCode": "Upstream plugin/skills integration",
+      "codex": "Use upstream Codex support where present; verify at runtime"
+    },
+    "claude-mem": {
+      "claudeCode": "Native upstream integration",
+      "codex": "Dedicated Codex integration exists upstream; verify service lifecycle and data behavior"
+    },
+    "frontend-design": {
+      "claudeCode": "Install only skills/frontend-design",
+      "codex": "Expose as Agent Skill after validating SKILL.md compatibility"
+    },
+    "impeccable": {
+      "claudeCode": "Use upstream integration",
+      "codex": "Use upstream-supported Codex skill integration; verify hooks separately"
+    }
+  },
+  "rule": "PENDING means not runtime-validated. Repository presence or documentation is not proof of successful installation."
+}
