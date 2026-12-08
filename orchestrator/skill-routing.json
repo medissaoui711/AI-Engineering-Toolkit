@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "1.0.0",
+  "skills": [
+    {
+      "id": "find-skills",
+      "role": "discovery",
+      "purpose": "Discover candidate Agent Skills; it does not implement the task.",
+      "platformSupport": {
+        "claudeCode": "documented-upstream-tooling; runtime_pending",
+        "codex": "documented-upstream-tooling; runtime_pending"
+      }
+    },
+    {
+      "id": "superpowers",
+      "role": "engineering",
+      "purpose": "Support disciplined engineering planning, implementation, debugging, and testing.",
+      "platformSupport": {
+        "claudeCode": "upstream_integration; runtime_pending",
+        "codex": "upstream_integration; runtime_pending"
+      }
+    },
+    {
+      "id": "claude-mem",
+      "role": "optional_context",
+      "purpose": "Retrieve or preserve project context through its own authorized integration.",
+      "platformSupport": {
+        "claudeCode": "native_upstream_integration; runtime_pending",
+        "codex": "dedicated_upstream_integration; runtime_pending"
+      }
+    },
+    {
+      "id": "frontend-design",
+      "role": "interface_creation",
+      "purpose": "Create or substantially redesign interface structure and visual direction.",
+      "platformSupport": {
+        "claudeCode": "skill_source_pinned; runtime_pending",
+        "codex": "agent_skill_candidate; compatibility_pending"
+      }
+    },
+    {
+      "id": "impeccable",
+      "role": "interface_review",
+      "purpose": "Critique and refine an existing interface.",
+      "platformSupport": {
+        "claudeCode": "upstream_integration; runtime_pending",
+        "codex": "upstream_integration; runtime_pending"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "taskClass": "skill_discovery",
+      "select": [
+        "find-skills"
+      ],
+      "sequence": [
+        "find-skills"
+      ]
+    },
+    {
+      "taskClass": "engineering_work",
+      "select": [
+        "superpowers"
+      ],
+      "sequence": [
+        "superpowers"
+      ]
+    },
+    {
+      "taskClass": "frontend_creation",
+      "select": [
+        "frontend-design"
+      ],
+      "sequence": [
+        "frontend-design"
+      ]
+    },
+    {
+      "taskClass": "frontend_review",
+      "select": [
+        "impeccable"
+      ],
+      "sequence": [
+        "impeccable"
+      ]
+    },
+    {
+      "taskClass": "project_context",
+      "select": [
+        "claude-mem"
+      ],
+      "sequence": [
+        "claude-mem"
+      ],
+      "conditions": [
+        "Only when the integration is installed, enabled, available on the current platform, and authorized for the requested data scope. Otherwise report unavailable and use only context already present in the conversation."
+      ]
+    },
+    {
+      "taskClass": "compound",
+      "select": [],
+      "sequence": [],
+      "resolution": "Compose the smallest set of matching specialist routes; deduplicate skills and preserve dependency order."
+    },
+    {
+      "taskClass": "general",
+      "select": [],
+      "sequence": []
+    }
+  ],
+  "compositionRules": [
+    {
+      "when": "Discover a skill and then implement a technical solution",
+      "sequence": [
+        "find-skills",
+        "superpowers"
+      ]
+    },
+    {
+      "when": "Create a new interface and perform a distinct quality review",
+      "sequence": [
+        "frontend-design",
+        "impeccable"
+      ]
+    },
+    {
+      "when": "Implement a software feature with a substantial new interface",
+      "sequence": [
+        "superpowers",
+        "frontend-design",
+        "impeccable"
+      ],
+      "note": "Use impeccable only if a separate review/refinement pass is requested or materially beneficial."
+    }
+  ],
+  "selectionConstraints": [
+    "Select no more than the capabilities required by the task.",
+    "Do not select claude-mem automatically; it is optional and permission-gated.",
+    "Do not run find-skills when the user already specified the exact skill and no discovery is needed.",
+    "Do not run impeccable on a non-interface task.",
+    "Do not treat a skill selection as authorization to execute it."
+  ]
+}

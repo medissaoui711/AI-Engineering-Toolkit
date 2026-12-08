@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "defaultClass": "general",
+  "confidenceLevels": [
+    "high",
+    "medium",
+    "low"
+  ],
+  "classes": [
+    {
+      "id": "skill_discovery",
+      "description": "Find, compare, or identify an Agent Skill or capability.",
+      "signals": [
+        "find a skill",
+        "discover skill",
+        "search skills",
+        "skill recommendation"
+      ]
+    },
+    {
+      "id": "engineering_work",
+      "description": "Plan, implement, debug, refactor, or test software and technical systems.",
+      "signals": [
+        "architecture",
+        "implementation",
+        "debugging",
+        "refactoring",
+        "tests",
+        "engineering plan"
+      ]
+    },
+    {
+      "id": "frontend_creation",
+      "description": "Create a new interface or substantially redesign an existing interface.",
+      "signals": [
+        "new UI",
+        "new page",
+        "interface design",
+        "visual system",
+        "frontend build",
+        "redesign"
+      ]
+    },
+    {
+      "id": "frontend_review",
+      "description": "Evaluate, critique, polish, or improve an existing interface.",
+      "signals": [
+        "UI audit",
+        "design critique",
+        "visual polish",
+        "accessibility review",
+        "interface refinement"
+      ]
+    },
+    {
+      "id": "project_context",
+      "description": "Retrieve previously recorded project decisions or context, only where an authorized memory integration is available.",
+      "signals": [
+        "previous decision",
+        "project history",
+        "what we decided",
+        "prior context"
+      ]
+    },
+    {
+      "id": "compound",
+      "description": "A request with two or more materially distinct workstreams requiring an ordered combination of capabilities.",
+      "signals": [
+        "build then review",
+        "discover and implement",
+        "design and test",
+        "multi-stage task"
+      ]
+    },
+    {
+      "id": "general",
+      "description": "General conversation or tasks for which none of the toolkit capabilities is needed.",
+      "signals": []
+    }
+  ],
+  "classificationRules": [
+    "Prefer the narrowest class that fully describes the requested outcome.",
+    "Use compound only when distinct workstreams require multiple capabilities, not merely because a task has several steps.",
+    "A request to remember or retrieve context does not imply permission to store new data.",
+    "If a request mixes interface creation and a distinct review phase, classify as compound."
+  ]
+}

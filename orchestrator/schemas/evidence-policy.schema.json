@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ai-engineering-toolkit/evidence-policy.schema.json",
+  "title": "Evidence and Status Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "statuses",
+    "evidenceLabels",
+    "rules",
+    "minimumReportFields",
+    "statusMapping"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "statuses": {
+      "type": "array",
+      "minItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "PASS",
+          "NEEDS_MORE_EVIDENCE",
+          "FAILED",
+          "BLOCKED"
+        ]
+      }
+    },
+    "evidenceLabels": {
+      "type": "array",
+      "minItems": 7,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "FACT",
+          "OBSERVED",
+          "VALIDATED",
+          "ASSUMPTION",
+          "UNKNOWN",
+          "DECISION_REQUIRED",
+          "NOT_VERIFIED"
+        ]
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "rule"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "minimumReportFields": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "statusMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "PASS",
+        "NEEDS_MORE_EVIDENCE",
+        "FAILED",
+        "BLOCKED"
+      ],
+      "properties": {
+        "PASS": {
+          "type": "string"
+        },
+        "NEEDS_MORE_EVIDENCE": {
+          "type": "string"
+        },
+        "FAILED": {
+          "type": "string"
+        },
+        "BLOCKED": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

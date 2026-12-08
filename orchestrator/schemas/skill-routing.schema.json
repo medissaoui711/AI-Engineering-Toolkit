@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ai-engineering-toolkit/skill-routing.schema.json",
+  "title": "Skill Routing Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "skills",
+    "routes",
+    "compositionRules",
+    "selectionConstraints"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "skills": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "role",
+          "purpose",
+          "platformSupport"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "platformSupport": {
+            "type": "object",
+            "required": [
+              "claudeCode",
+              "codex"
+            ],
+            "properties": {
+              "claudeCode": {
+                "type": "string"
+              },
+              "codex": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "routes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "taskClass",
+          "select",
+          "sequence"
+        ],
+        "properties": {
+          "taskClass": {
+            "type": "string"
+          },
+          "select": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sequence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "resolution": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "compositionRules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "when",
+          "sequence"
+        ],
+        "properties": {
+          "when": {
+            "type": "string"
+          },
+          "sequence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "selectionConstraints": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

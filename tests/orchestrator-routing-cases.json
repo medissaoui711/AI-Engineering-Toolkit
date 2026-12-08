@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "cases": [
+    {
+      "id": "route-discovery",
+      "taskClass": "skill_discovery",
+      "expected": [
+        "find-skills"
+      ]
+    },
+    {
+      "id": "route-engineering",
+      "taskClass": "engineering_work",
+      "expected": [
+        "superpowers"
+      ]
+    },
+    {
+      "id": "route-new-ui",
+      "taskClass": "frontend_creation",
+      "expected": [
+        "frontend-design"
+      ]
+    },
+    {
+      "id": "route-ui-review",
+      "taskClass": "frontend_review",
+      "expected": [
+        "impeccable"
+      ]
+    },
+    {
+      "id": "route-context-conditional",
+      "taskClass": "project_context",
+      "expected": [
+        "claude-mem"
+      ],
+      "requiresAvailabilityAndAuthorization": true
+    },
+    {
+      "id": "route-general",
+      "taskClass": "general",
+      "expected": []
+    },
+    {
+      "id": "compound-design-review",
+      "taskClass": "compound",
+      "composition": "create_then_review",
+      "expected": [
+        "frontend-design",
+        "impeccable"
+      ]
+    },
+    {
+      "id": "compound-discover-engineer",
+      "taskClass": "compound",
+      "composition": "discover_then_implement",
+      "expected": [
+        "find-skills",
+        "superpowers"
+      ]
+    },
+    {
+      "id": "compound-implementation-ui",
+      "taskClass": "compound",
+      "composition": "engineering_with_new_ui",
+      "expected": [
+        "superpowers",
+        "frontend-design"
+      ]
+    }
+  ]
+}

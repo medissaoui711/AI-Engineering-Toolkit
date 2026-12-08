@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "statuses": [
+    "PASS",
+    "NEEDS_MORE_EVIDENCE",
+    "FAILED",
+    "BLOCKED"
+  ],
+  "evidenceLabels": [
+    "FACT",
+    "OBSERVED",
+    "VALIDATED",
+    "ASSUMPTION",
+    "UNKNOWN",
+    "DECISION_REQUIRED",
+    "NOT_VERIFIED"
+  ],
+  "rules": [
+    {
+      "id": "E-01",
+      "rule": "A claim of success requires an observed result from the relevant operation or test."
+    },
+    {
+      "id": "E-02",
+      "rule": "Repository presence, documentation, or a pinned commit does not prove runtime installation or compatibility."
+    },
+    {
+      "id": "E-03",
+      "rule": "Record command or operation, relevant output, exit status, and affected paths where available."
+    },
+    {
+      "id": "E-04",
+      "rule": "Keep assumptions and unknowns visibly separate from facts and validated results."
+    },
+    {
+      "id": "E-05",
+      "rule": "If evidence is missing or incomplete, use NEEDS_MORE_EVIDENCE; do not infer PASS."
+    },
+    {
+      "id": "E-06",
+      "rule": "If execution is prevented by missing authorization or unavailable capability, use BLOCKED."
+    },
+    {
+      "id": "E-07",
+      "rule": "If a required test fails, use FAILED and report the failure without hiding it."
+    },
+    {
+      "id": "E-08",
+      "rule": "Do not claim cross-platform compatibility until tested independently on each target platform."
+    }
+  ],
+  "minimumReportFields": [
+    "scope",
+    "commit_or_revision",
+    "files_changed",
+    "checks_run",
+    "raw_results_or_evidence",
+    "status_per_check",
+    "known_limitations",
+    "approval_required_next"
+  ],
+  "statusMapping": {
+    "PASS": "All required checks for the declared scope passed with observable evidence.",
+    "NEEDS_MORE_EVIDENCE": "Some required evidence is absent, incomplete, or not available in the current environment.",
+    "FAILED": "At least one required check produced a failure.",
+    "BLOCKED": "A required action cannot proceed because authorization, access, or a prerequisite is missing."
+  }
+}

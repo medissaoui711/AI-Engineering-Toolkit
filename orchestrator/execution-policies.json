@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.0.0",
+  "authority": {
+    "owner": "user",
+    "finalApprover": "user",
+    "orchestratorRole": "plan_and_coordinate",
+    "executorRole": "implementation_helper"
+  },
+  "workflow": [
+    "INSPECT",
+    "PLAN",
+    "APPROVAL_GATE",
+    "SCOPED_EXECUTION",
+    "TEST",
+    "EVIDENCE_REVIEW",
+    "REPORT",
+    "STOP_OR_NEXT_APPROVAL"
+  ],
+  "actions": [
+    {
+      "id": "read_only_inspection",
+      "classification": "read_only",
+      "approval": "not_required_when_within_user_request",
+      "examples": [
+        "read repository files",
+        "inspect configuration",
+        "run non-mutating status checks"
+      ]
+    },
+    {
+      "id": "plan_or_draft",
+      "classification": "non_persistent",
+      "approval": "not_required",
+      "examples": [
+        "prepare a plan",
+        "draft proposed changes without writing files"
+      ]
+    },
+    {
+      "id": "modify_files",
+      "classification": "persistent_write",
+      "approval": "explicit_scope_approval_required",
+      "examples": [
+        "create files",
+        "edit source",
+        "change configuration",
+        "commit changes"
+      ]
+    },
+    {
+      "id": "install_or_update_software",
+      "classification": "environment_change",
+      "approval": "separate_explicit_approval_required",
+      "examples": [
+        "install dependencies",
+        "run installers",
+        "update global tools"
+      ]
+    },
+    {
+      "id": "activate_hooks_or_plugins",
+      "classification": "execution_side_effect",
+      "approval": "separate_explicit_approval_required",
+      "examples": [
+        "enable hooks",
+        "activate plugins",
+        "register startup actions"
+      ]
+    },
+    {
+      "id": "start_services_or_workers",
+      "classification": "execution_side_effect",
+      "approval": "separate_explicit_approval_required",
+      "examples": [
+        "start local server",
+        "launch background worker",
+        "start memory service"
+      ]
+    },
+    {
+      "id": "external_data_transfer",
+      "classification": "privacy_sensitive",
+      "approval": "explicit_data_scope_and_destination_approval_required",
+      "examples": [
+        "send project context to a provider",
+        "cloud sync",
+        "telemetry upload"
+      ]
+    },
+    {
+      "id": "publish_or_release",
+      "classification": "external_release",
+      "approval": "explicit_release_approval_required",
+      "examples": [
+        "publish package",
+        "deploy",
+        "create production release"
+      ]
+    },
+    {
+      "id": "delete_or_destructive_change",
+      "classification": "destructive",
+      "approval": "explicit_action_and_target_approval_required",
+      "examples": [
+        "delete files",
+        "remove data",
+        "force update branch"
+      ]
+    }
+  ],
+  "approvalRules": [
+    "Approval must identify the action and bounded scope; general enthusiasm is not approval for unrelated side effects.",
+    "Approval for file changes does not authorize software installation, hooks, services, external data transfer, or release.",
+    "Stop if execution discovers a required file, permission, or side effect outside the approved scope.",
+    "Never force-push or rewrite branch history under this policy.",
+    "Use a compare-and-swap branch update or equivalent lease when committing through a remote API."
+  ],
+  "executionConstraints": [
+    "One approved task scope at a time.",
+    "Do not modify upstream submodule contents as part of orchestrator design.",
+    "Keep platform adapters separate from platform-neutral policy.",
+    "No automatic skill invocation in this phase."
+  ]
+}
