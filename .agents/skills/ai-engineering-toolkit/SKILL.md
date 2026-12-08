@@ -1,6 +1,6 @@
 ---
 name: ai-engineering-toolkit
-description: Unified engineering skill for discovering capabilities, planning and implementing software, debugging and testing, creating and reviewing frontend interfaces, and retrieving project context when an authorized memory integration is available. Use for software engineering, UI/UX, skill discovery, and prior-project-context tasks; do not force it onto unrelated general conversation.
+description: Use when asked to fix a bug, add or refactor a feature, write or run tests, debug software, plan or review engineering work, create or substantially redesign a UI, audit or polish an existing interface, or find a specialist skill. Routes work to the relevant toolkit capability; use project memory only when explicitly asked to retrieve prior project decisions or context and an authorized integration is available.
 ---
 
 # AI Engineering Toolkit
@@ -39,7 +39,7 @@ Choose this route when the user asks to find, compare, recommend, or extend the 
 
 Workflow:
 1. Clarify the skill's job, target agent/platform, and required permissions.
-2. Search the skills ecosystem using the upstream Skills CLI when available: `npx skills find <specific-query>`. The upstream project is `vendor/vercel-skills/skills/find-skills/SKILL.md` in this repository.
+2. Search the skills ecosystem using the upstream Skills CLI when available: `npx skills find <specific-query>`. The upstream project is `vendor/vercel-skills/skills/find-skills/SKILL.md` when the repository checkout and submodule are available. Resolve upstream paths using the repository-root procedure in section 7.
 3. Check the candidate's source, maintenance, compatibility, license, permissions, dependencies, and actual skill instructions. Do not recommend from search ranking alone.
 4. Present only relevant candidates and explain trade-offs.
 5. Do not install, update, or execute an installer without explicit approval for that installation.
@@ -57,7 +57,7 @@ Use this sequence as appropriate:
 4. **Review:** inspect the diff for correctness, security, edge cases, unnecessary scope, and maintainability.
 5. **Verify before completion:** run the actual relevant commands and inspect their output. Never infer a passing build or test from code inspection.
 
-Prefer the upstream Superpowers workflow instructions when the source checkout is available:
+Prefer the upstream Superpowers workflow instructions when the source checkout and submodule are available. Resolve these paths using section 7:
 - `vendor/superpowers/skills/brainstorming/SKILL.md`
 - `vendor/superpowers/skills/writing-plans/SKILL.md`
 - `vendor/superpowers/skills/test-driven-development/SKILL.md`
@@ -80,11 +80,11 @@ Conditions:
 - Do not silently substitute another memory store, invent remembered facts, or store new information unless the user explicitly requests and authorizes it.
 - Treat memory retrieval and memory storage as different permissions. Never transmit project data to an external service without explicit approval of the destination and data scope.
 
-Upstream reference in this repository: `vendor/claude-mem/plugin/skills/mem-search/SKILL.md`. Its service, MCP configuration, hooks, and storage are separate runtime components; this skill does not activate them.
+Upstream reference, when available from the repository root: `vendor/claude-mem/plugin/skills/mem-search/SKILL.md`. Its service, MCP configuration, hooks, and storage are separate runtime components; this skill does not activate them.
 
 ### D. Interface creation — Frontend Design
 
-Choose this route when creating a new interface, building a new page or component system, or substantially redesigning an existing interface.
+Choose this route when creating a new interface, building a new page or component system, or changing the existing interface's visual direction or product identity. If the user says “improve this UI”, determine whether they want a new visual direction: use Frontend Design when the direction/identity should change; use Impeccable when the existing product identity should be preserved.
 
 Workflow:
 1. Inspect the current product, code, assets, design system, and user constraints before choosing a visual direction.
@@ -93,13 +93,13 @@ Workflow:
 4. Handle responsive layouts, accessibility, keyboard focus, reduced motion, loading/empty/error states, and content quality.
 5. Inspect the rendered result at relevant viewport sizes when the environment supports it; fix visible defects before reporting completion.
 
-Use the pinned upstream instructions when available: `vendor/anthropic-skills/skills/frontend-design/SKILL.md`. Only this specific upstream skill is in scope; do not activate other Anthropic skills from that repository by implication.
+Use the pinned upstream instructions when available from the repository root: `vendor/anthropic-skills/skills/frontend-design/SKILL.md`. Only this specific upstream skill is in scope; do not activate other Anthropic skills from that repository by implication.
 
 Do not impose a generic visual style. Follow the user's brief and established product identity. Avoid arbitrary gradients, repetitive cards, decorative motion, and placeholder copy when they do not serve the task.
 
 ### E. Interface review — Impeccable
 
-Choose this route to critique, audit, polish, simplify, harden, animate, or otherwise improve an existing interface. It is not a substitute for backend engineering.
+Choose this route to critique, audit, polish, simplify, harden, animate, or otherwise improve an existing interface while preserving its established product identity and visual direction. If the requested improvement changes the visual direction or identity, use Frontend Design instead (or Frontend Design followed by Impeccable when both a redesign and a separate quality pass are requested). It is not a substitute for backend engineering.
 
 Workflow:
 1. Inspect the real target and its existing visual/product context.
@@ -132,9 +132,10 @@ Use this operating sequence:
 **INSPECT → PLAN → APPROVAL GATE → SCOPED EXECUTION → TEST → EVIDENCE REVIEW → REPORT → STOP**
 
 - Read-only inspection and a non-persistent plan are allowed when they are within the user's request.
-- Do not modify files before explicit approval of the bounded change.
-- Approval applies only to its stated files, actions, and scope. Stop if implementation requires expanding them.
-- Treat installation/update, enabling hooks or plugins, starting services, changing persistent memory, external data transfer, publishing/releasing, and destructive changes as separate side effects requiring explicit approval.
+- A clear user request to implement a specific outcome (for example, “fix this bug”, “add this feature”, or “update this page”) authorizes the necessary, proportionate changes within that requested scope; do not impose a redundant second approval gate for those changes.
+- If the user asks for inspection or a plan only, do not modify files. If the scope is ambiguous or materially broad, inspect and present a bounded plan before editing.
+- Approval applies only to its stated outcome and scope. Stop and seek separate approval before expanding scope or taking an independently consequential side effect.
+- Treat installation/update, enabling hooks or plugins, starting services, changing persistent memory, external data transfer, publishing/releasing, and destructive changes as separate side effects requiring explicit approval, even when they appear useful to the requested implementation.
 - Do not delete files, rewrite history, force-push, or make unrelated cleanup changes unless specifically authorized.
 - Work directly with available tools when authorized. Do not delegate to another agent or send implementation prompts to Codex/Claude Code unless the user explicitly asks for delegation.
 - Preserve upstream submodules and their pinned revisions. Do not edit upstream source as part of ordinary toolkit work.
@@ -157,6 +158,8 @@ Use these result states:
 
 For engineering work, report the changed paths, exact test/build commands, relevant raw outcomes and exit codes when available, and commit identifier when applicable. For UI work, distinguish code checks from rendered visual verification. Never claim installation, runtime compatibility, service availability, test success, or release completion without direct evidence.
 
+If filesystem, terminal, browser, or other necessary execution tools are unavailable, do not imply that work was performed: report **BLOCKED** and identify the missing capability. If changes are present but a required test or runtime check cannot be executed, report **NEEDS_MORE_EVIDENCE** and identify the unperformed check. Provide a safe, precise manual verification step only when useful.
+
 Keep the report proportional to the task. State what changed, what was tested, what remains unverified, and the next action only when it is genuinely needed.
 
 ## 6. Platform use
@@ -165,13 +168,13 @@ This skill uses the common Agent Skills `SKILL.md` format, but discovery locatio
 - **OpenAI Codex:** repository skill path `.agents/skills/ai-engineering-toolkit/SKILL.md`.
 - **Claude Code:** place the same skill folder at project path `.claude/skills/ai-engineering-toolkit/` or user path `~/.claude/skills/ai-engineering-toolkit/`.
 
-The canonical copy in this repository is the Codex-discoverable path. Claude Code does not automatically discover the `.agents/skills` directory; install or copy this same skill folder to its supported location when setting up Claude Code. Do not maintain divergent skill contents for the two platforms.
+The canonical copy in this repository is the Codex-discoverable path. Claude Code does not automatically discover the `.agents/skills` directory; a copy or link must be made available at its supported `.claude/skills/` location. Do not assume that a Windows junction or symbolic link is supported by every Claude Code version; verify discovery on the actual installation. Do not maintain divergent skill contents for the two platforms.
 
 The skill instructions are portable; the upstream plugins, hooks, MCP servers, CLI tools, and local services are not thereby installed or guaranteed to behave identically on both platforms. Verify each integration on the actual target platform before claiming support.
 
 ## 7. Upstream source map
 
-When this repository is checked out with submodules, the following pinned source paths provide deeper specialist instructions:
+When this skill is loaded from a project checkout, locate the repository root by walking upward from the skill directory until a Git repository marker (`.git` directory or `.git` file) is found. Only then resolve the following paths relative to that root:
 
 - Find Skills: `vendor/vercel-skills/skills/find-skills/SKILL.md`
 - Superpowers: `vendor/superpowers/skills/`
@@ -179,7 +182,7 @@ When this repository is checked out with submodules, the following pinned source
 - Frontend Design: `vendor/anthropic-skills/skills/frontend-design/`
 - Impeccable: `vendor/impeccable/.agents/skills/impeccable/`
 
-Read the relevant upstream instructions on demand. Preserve their licenses and notices; do not copy or rewrite their repositories into this skill. If the submodules are absent, use the self-contained workflows above and report any upstream-only tool or reference as unavailable.
+Do not resolve `vendor/` relative to the current working directory or assume a fixed number of parent-directory traversals. Read relevant upstream instructions on demand. Preserve their licenses and notices; do not copy or rewrite their repositories into this skill. If no repository root is found, or the relevant submodule/path is absent, treat upstream references as unavailable and use the self-contained workflows above. Report any unavailable upstream-only tool or reference accurately.
 
 ## 8. Default decision rule
 
